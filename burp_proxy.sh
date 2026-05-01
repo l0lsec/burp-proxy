@@ -164,8 +164,7 @@ install_cert() {
     adb push "${tmpdir}/${hash}.0" "/sdcard/${hash}.0"
 
     echo -e "${CYAN}[4/4] Installing as system CA (requires root)...${RESET}"
-    adb shell "su -c 'mount -o rw,remount /system 2>/dev/null; mount -o rw,remount / 2>/dev/null'" 2>/dev/null || true
-    adb shell "cp /sdcard/${hash}.0 /system/etc/security/cacerts/${hash}.0 && chmod 644 /system/etc/security/cacerts/${hash}.0"
+    adb shell "su -c 'mount -o rw,remount /system 2>/dev/null; mount -o rw,remount / 2>/dev/null; cp /sdcard/${hash}.0 /system/etc/security/cacerts/${hash}.0 && chmod 644 /system/etc/security/cacerts/${hash}.0'"
 
     local verify
     verify=$(adb shell "ls /system/etc/security/cacerts/${hash}.0 2>/dev/null && echo ok || echo fail")
